@@ -241,18 +241,28 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px}
   <!-- 1. LỊCH HỌC -->
   <section class="card page" id="sec-timetable">
     <h2>📅 Lịch học</h2>
-    <p class="sec-note">Tuần này • Đồng bộ từ cổng trường UTT</p>
+    <p class="sec-note">Tuần 7–13/12/2026 • Đồng bộ từ Google Calendar của Max</p>
     <a class="btn btn-primary btn-block portal-btn" href="https://daotao.utt.edu.vn/congthongtin/Index.aspx" target="_blank" rel="noopener">Cổng trường ↗</a>
     <div style="height:10px"></div>
-    <div class="day"><span class="dow">Thứ 2</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
-    <div class="day"><span class="dow">Thứ 3</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
-    <div class="day"><span class="dow">Thứ 4</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
-    <div class="day"><span class="dow">Thứ 5</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <!-- TIMETABLE-START -->
+    <div class="day"><span class="dow">Thứ 2 — 7/12</span>
+      <div class="sync">Không có lớp</div></div>
+    <div class="day"><span class="dow">Thứ 3 — 8/12</span>
+      <div class="cls"><b>06:45 – 09:25</b> • Định giá tài sản<br>Phòng <b>C2.106</b></div>
+      <div class="cls"><b>09:30 – 12:10</b> • Tài chính doanh nghiệp 3<br>Phòng <b>C2.106</b></div></div>
+    <div class="day"><span class="dow">Thứ 4 — 9/12</span>
+      <div class="cls"><b>07:40 – 10:20</b> • Thuế<br>Phòng <b>C2.104</b></div></div>
+    <div class="day"><span class="dow">Thứ 5 — 10/12</span>
+      <div class="cls"><b>06:45 – 08:30</b> • Tài chính doanh nghiệp 3<br>Phòng <b>C3.101</b></div>
+      <div class="cls"><b>08:35 – 10:20</b> • Định giá tài sản<br>Phòng <b>C3.101</b></div>
+      <div class="cls"><b>10:25 – 12:10</b> • Thuế<br>Phòng <b>C3.101</b></div></div>
     <div class="day today"><span class="dow">Thứ 6 — 11/12/2026 (hôm nay)</span>
-      <div class="cls"><b>12:45 – 15:25</b> • Kinh tế lượng (Econometrics)<br>Phòng <b>C2.102</b> • Cô Trần Thị Ánh Nguyệt</div>
-    </div>
-    <div class="day"><span class="dow">Thứ 7</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
-    <div class="day"><span class="dow">Chủ nhật</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+      <div class="cls"><b>12:45 – 15:25</b> • Kinh tế lượng<br>Phòng <b>C2.102</b> • Cô Trần Thị Ánh Nguyệt</div></div>
+    <div class="day"><span class="dow">Thứ 7 — 12/12</span>
+      <div class="sync">Không có lớp</div></div>
+    <div class="day"><span class="dow">Chủ nhật — 13/12</span>
+      <div class="sync">Không có lớp</div></div>
+    <!-- TIMETABLE-END -->
   </section>
 
   <!-- 2. ĐẦU VIỆC -->
@@ -313,7 +323,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px}
   </section>
 
   <footer>
-    Dữ liệu đầu việc: DAILY-WORK-LIST.md — cập nhật 11/12/2026 21:20 • Lịch học: cổng trường UTT<br>
+    Dữ liệu đầu việc: DAILY-WORK-LIST.md — cập nhật 11/12/2026 21:20 • Lịch học: Google Calendar của Max (đồng bộ tự động)<br>
     Bản mockup để Max duyệt thiết kế — chưa đưa vào sử dụng.
   </footer>
 </main>
@@ -567,7 +577,24 @@ var MONTHS=["Tháng 1","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6","T
 var DOW=["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
 /* Lịch của Max: lớp học (đã xác minh) + việc riêng của Max (từ MAXITEMS, việc nào có ngày giờ). */
 var MAX_CAL={};
+/* CLASSES-START — lớp học từ Google Calendar của Max (tự động cập nhật) */
+MAX_CAL["2026-12-08"]=[{d:"06:45 – 09:25 • Định giá tài sản",t:"Phòng C2.106"},{d:"09:30 – 12:10 • Tài chính doanh nghiệp 3",t:"Phòng C2.106"}];
+MAX_CAL["2026-12-09"]=[{d:"07:40 – 10:20 • Thuế",t:"Phòng C2.104"}];
+MAX_CAL["2026-12-10"]=[{d:"06:45 – 08:30 • Tài chính doanh nghiệp 3",t:"Phòng C3.101"},{d:"08:35 – 10:20 • Định giá tài sản",t:"Phòng C3.101"},{d:"10:25 – 12:10 • Thuế",t:"Phòng C3.101"}];
 MAX_CAL["2026-12-11"]=[{d:"12:45 – 15:25 • Kinh tế lượng",t:"Phòng C2.102 • Cô Trần Thị Ánh Nguyệt"}];
+MAX_CAL["2026-12-15"]=[{d:"06:45 – 09:25 • Định giá tài sản",t:"Phòng C2.106"},{d:"09:30 – 12:10 • Tài chính doanh nghiệp 3",t:"Phòng C2.106"}];
+MAX_CAL["2026-12-16"]=[{d:"07:40 – 10:20 • Thuế",t:"Phòng C2.104"}];
+MAX_CAL["2026-12-17"]=[{d:"06:45 – 08:30 • Tài chính doanh nghiệp 3",t:"Phòng C3.101"},{d:"08:35 – 10:20 • Định giá tài sản",t:"Phòng C3.101"},{d:"10:25 – 12:10 • Thuế",t:"Phòng C3.101"}];
+MAX_CAL["2026-12-18"]=[{d:"12:45 – 15:25 • Kinh tế lượng",t:"Phòng C2.102 • Cô Trần Thị Ánh Nguyệt"}];
+MAX_CAL["2026-12-22"]=[{d:"06:45 – 09:25 • Định giá tài sản",t:"Phòng C2.106"},{d:"09:30 – 12:10 • Tài chính doanh nghiệp 3",t:"Phòng C2.106"}];
+MAX_CAL["2026-12-23"]=[{d:"07:40 – 10:20 • Thuế",t:"Phòng C2.104"}];
+MAX_CAL["2026-12-24"]=[{d:"06:45 – 08:30 • Tài chính doanh nghiệp 3",t:"Phòng C3.101"},{d:"08:35 – 10:20 • Định giá tài sản",t:"Phòng C3.101"},{d:"10:25 – 12:10 • Thuế",t:"Phòng C3.101"}];
+MAX_CAL["2026-12-25"]=[{d:"12:45 – 15:25 • Kinh tế lượng",t:"Phòng C2.102 • Cô Trần Thị Ánh Nguyệt"}];
+MAX_CAL["2026-12-29"]=[{d:"06:45 – 09:25 • Định giá tài sản",t:"Phòng C2.106"},{d:"09:30 – 12:10 • Tài chính doanh nghiệp 3",t:"Phòng C2.106"}];
+MAX_CAL["2026-12-30"]=[{d:"07:40 – 10:20 • Thuế",t:"Phòng C2.104"}];
+MAX_CAL["2026-12-31"]=[{d:"06:45 – 08:30 • Tài chính doanh nghiệp 3",t:"Phòng C3.101"},{d:"08:35 – 10:20 • Định giá tài sản",t:"Phòng C3.101"},{d:"10:25 – 12:10 • Thuế",t:"Phòng C3.101"}];
+MAX_CAL["2027-01-01"]=[{d:"12:45 – 15:25 • Kinh tế lượng",t:"Phòng C2.102 • Cô Trần Thị Ánh Nguyệt"}];
+/* CLASSES-END */
 MAXITEMS.forEach(function(it){
   parseDates(it.d).forEach(function(p){
     (MAX_CAL[p.date]=MAX_CAL[p.date]||[]).push({d:it.n+(p.time?" "+p.time:""),t:"Việc của Max"});
