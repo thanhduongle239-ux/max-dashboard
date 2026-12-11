@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#7fb3e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lịch học &amp; Đầu việc">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Lịch học &amp; Đầu việc — Max</title>
+<style>
+:root{
+  --bg:#eef4fc; --surface:#ffffff; --surface2:#f4f9ff; --ink:#16324f; --muted:#5b7a99;
+  --line:#dbe7f5; --accent:#7fb3e8; --accent-strong:#3d7fc4; --accent-soft:#e3eefb;
+  --good:#2f8f62; --good-soft:#e2f4ea; --warn:#a87408; --warn-soft:#fdf1d7; --bad:#b04848; --bad-soft:#fbe7e7;
+  --shadow:0 2px 12px rgba(22,50,79,.07); --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0d1828; --surface:#16283f; --surface2:#1b3049; --ink:#e8f1fa; --muted:#9db4cc;
+  --line:#27405e; --accent:#7fb3e8; --accent-strong:#8fc0f2; --accent-soft:#1d3450;
+  --good:#5cc493; --good-soft:#173d2c; --warn:#e0aa4e; --warn-soft:#3d2f10; --bad:#e08a8a; --bad-soft:#402020;
+  --shadow:0 2px 12px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent-strong)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 56px}
+header.app{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.app .inner{max-width:720px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+header.app h1{font-size:19px;margin:0;letter-spacing:.2px}
+header.app .sub{font-size:12.5px;color:var(--muted)}
+.spacer{flex:1}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}
+h2{font-size:17px;margin:0 0 4px}
+.sec-note{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:600;text-decoration:none;text-align:center}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:active{opacity:.85}
+.btn-ghost{background:var(--accent-soft);color:var(--accent-strong);border:1px solid var(--line)}
+.btn-block{display:block;width:100%}
+.summary{display:flex;gap:10px;flex-wrap:wrap}
+.sum-box{flex:1;min-width:90px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;text-align:center}
+.sum-box b{display:block;font-size:22px;color:var(--accent-strong)}
+.sum-box span{font-size:12.5px;color:var(--muted)}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--surface2)}
+.day.today{border-color:var(--accent);background:var(--accent-soft)}
+.day .dow{font-weight:700}
+.day .cls{margin-top:6px;font-size:14.5px}
+.day .cls b{color:var(--accent-strong)}
+.day .sync{color:var(--muted);font-size:13.5px}
+.portal-btn{margin-top:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.chip.on{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:10px 0;background:var(--surface)}
+.item .top{display:flex;align-items:flex-start;gap:8px}
+.item .num{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.item h3{margin:0;font-size:15.5px;line-height:1.35;flex:1}
+.pill{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.doing{background:var(--accent-soft);color:var(--accent-strong)}
+.pill.waiting{background:var(--warn-soft);color:var(--warn)}
+.pill.done{background:var(--good-soft);color:var(--good)}
+.item .meta{font-size:13.5px;color:var(--muted);margin-top:6px}
+.item .meta b{color:var(--accent-strong)}
+.item .rep{font-size:14.5px;margin-top:6px}
+.item .next{font-size:13.5px;color:var(--muted);margin-top:4px}
+.item .src{font-size:13px;margin-top:6px}
+.item.compact{padding:10px 12px;margin:8px 0}
+.item .top{cursor:pointer;align-items:center}
+.item .chev{flex:0 0 auto;color:var(--muted);font-size:16px;line-height:1;transition:transform .15s}
+.item.open .chev{transform:rotate(90deg)}
+.item .dl{font-size:12.5px;color:var(--muted);margin-top:2px}
+.item .dl b{color:var(--accent-strong)}
+.item .det{display:none}
+.item.open .det{display:block}
+/* Trang chủ */
+.greet{font-size:22px;margin:2px 0}
+.home-date{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.quote{border-left:3px solid var(--accent-strong);padding:8px 12px;margin:10px 0;background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:15px}
+.quote small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.up-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:7px 0;cursor:pointer;font-size:14.5px;color:var(--text)}
+.up-item .when{flex:0 0 auto;font-weight:700;color:var(--accent-strong);font-size:13px}
+.up-item .what{flex:1}
+.check{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.check:last-child{border-bottom:0}
+.check input{width:19px;height:19px;accent-color:var(--accent-strong)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+/* Menu 3 gạch */
+.menu-btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:19px;cursor:pointer}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);background:var(--surface);z-index:61;overflow-y:auto;padding:14px 16px;box-shadow:0 0 24px rgba(0,0,0,.2)}
+.drawer.hidden,.drawer-overlay.hidden{display:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.drawer-sub{color:var(--muted);font-size:12.5px}
+.drawer-close{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted)}
+.drawer-group{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+.drawer a{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px}
+.drawer a:active{background:var(--accent-soft)}
+.drawer-foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.check-add{display:flex;gap:8px;margin-top:8px}
+.check-add input{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;background:var(--surface);color:var(--text)}
+.check-add button{flex:0 0 auto;padding:9px 14px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;cursor:pointer}
+/* Chuyển trang: mỗi mục menu là 1 trang riêng, trang chủ chỉ có lịch + câu nói */
+.page{display:none}
+.page.active{display:block}
+.max-add{margin-top:12px}
+.max-add input[type=text],.max-add input[type=url]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;background:var(--surface);color:var(--text);box-sizing:border-box}
+.max-add-row{display:flex;gap:8px;margin-top:8px}
+.max-add-row input{flex:1;min-width:0;padding:9px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--surface);color:var(--text)}
+.max-add-row button{flex:0 0 auto;padding:9px 14px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;cursor:pointer}
+.done-btn{margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);font-weight:700;cursor:pointer}
+.item.done h3{text-decoration:line-through;color:var(--muted)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--surface2);color:var(--ink);resize:vertical}
+.saved{font-size:13px;color:var(--muted);margin-top:6px}
+.cal-nav{display:flex;align-items:center;gap:8px;margin:10px 0}
+.cal-nav .title{flex:1;font-weight:700;text-align:center}
+.cal-nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid .dow-h{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
+.cal-cell{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:4px 5px;font-size:13px;text-align:left;position:relative}
+.cal-cell.dim{opacity:.35}
+.cal-cell.sel{border-color:var(--accent-strong);background:var(--accent-soft)}
+.cal-cell .dot{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--accent-strong)}
+.cal-cell.today-cell{border-color:var(--accent)}
+/* Lịch kiểu Google Calendar: xem ngày theo khung giờ, tuần 7 cột */
+.day-all-ev{background:var(--accent-soft);border-left:3px solid var(--accent-strong);border-radius:8px;padding:7px 10px;margin:5px 0;font-size:13.5px}
+.day-all-ev.muted{background:transparent;border-left-color:var(--line);color:var(--muted)}
+.day-grid{position:relative}
+.day-row{display:flex;height:44px;border-top:1px solid var(--line)}
+.day-hour{flex:0 0 44px;font-size:11.5px;color:var(--muted);text-align:right;padding:3px 6px 0 0}
+.day-line{flex:1}
+.day-ev{position:absolute;left:50px;right:2px;background:var(--accent-soft);border-left:3px solid var(--accent-strong);border-radius:6px;padding:4px 8px;font-size:13px;line-height:1.35;overflow:hidden}
+.day-ev span{color:var(--muted);font-size:12px}
+.day-ev.cls{background:var(--good-soft);border-left-color:var(--good)}
+.week-grid{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.week-col{flex:0 0 118px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:8px 8px 10px}
+.week-col.today-col{border-color:var(--accent);background:var(--accent-soft)}
+.week-day{font-weight:700;font-size:12.5px;margin-bottom:4px}
+.week-ev{font-size:12px;background:var(--surface);border-left:3px solid var(--accent-strong);border-radius:6px;padding:5px 7px;margin:5px 0;line-height:1.35}
+.week-ev.cls{border-left-color:var(--good)}
+.week-empty{font-size:12px;color:var(--muted)}
+.ev{font-size:14px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 8px 8px 0;padding:8px 10px;margin:8px 0}
+.ev .d{font-weight:700;color:var(--accent-strong);font-size:13px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px}
+/* Login (mockup) */
+#login{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#cfe4fa 0%,#eef4fc 55%,#ffffff 100%)}
+[data-theme="dark"] #login{background:linear-gradient(160deg,#12263e 0%,#0d1828 60%,#0a1420 100%)}
+.login-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px 22px;max-width:360px;width:100%;text-align:center}
+.login-card h1{font-size:21px;margin:0 0 4px}
+.login-card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.login-card input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:18px;text-align:center;letter-spacing:6px;background:var(--surface2);color:var(--ink)}
+.login-card .mock{font-size:12.5px;color:var(--muted);margin-top:14px}
+.hidden{display:none!important}
+@media (max-width:380px){body{font-size:15px}.cal-cell{min-height:42px}}
+</style>
+</head>
+<body>
+
+<!-- MÀN HÌNH ĐĂNG NHẬP (MOCKUP — chỉ giao diện, chưa có auth thật) -->
+<div id="login">
+  <div class="login-card">
+    <h1>Lịch học &amp; Đầu việc</h1>
+    <p>Chào Max — nhập mã để vào app</p>
+    <form id="login-form">
+      <input id="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="8" aria-label="Mã đăng nhập">
+      <div style="height:12px"></div>
+      <button class="btn btn-primary btn-block" type="submit">Đăng nhập</button>
+    </form>
+    <p class="mock">Bản mockup để duyệt thiết kế — đăng nhập chỉ là giao diện, chưa kiểm tra mã thật.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<div id="drawer-overlay" class="drawer-overlay hidden"></div>
+<nav id="drawer" class="drawer hidden" aria-label="Menu">
+  <div class="drawer-head">
+    <div><b>Lịch học &amp; Đầu việc</b><div class="drawer-sub">Max — UTT • Tài chính doanh nghiệp</div></div>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Đóng menu">✕</button>
+  </div>
+  <div class="drawer-group">LỊCH CỦA MAX</div>
+  <a href="#sec-home">🏠 Trang chủ</a>
+  <a href="#sec-timetable">📅 Lịch học</a>
+  <a href="#sec-checklist">✅ Checklist của Max</a>
+  <a href="#sec-max-work">📌 Đầu việc của Max</a>
+  <a href="#sec-notes">📝 Ghi chú</a>
+  <div class="drawer-group">LỊCH CỦA MONEY</div>
+  <a href="#sec-work">🗂️ Đầu việc của Money</a>
+  <a href="#sec-money-cal">🗓️ Lịch của Money</a>
+  <div class="drawer-foot">Max — Lê Thành Dương</div>
+</nav>
+<header class="app">
+  <div class="inner">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Mở menu">☰</button>
+    <div>
+      <h1>Lịch học &amp; Đầu việc</h1>
+      <div class="sub">Max — UTT • Tài chính doanh nghiệp</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Đổi sáng tối">🌙 Tối</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 0. TRANG CHỦ -->
+  <section class="card page active" id="sec-home">
+    <blockquote class="quote" id="quote"></blockquote>
+    <div id="sec-calendar">
+      <h2>🗓️ Lịch của Max</h2>
+      <p class="sec-note">Chỉ lịch của Max — lớp học + việc riêng của Max. Lịch của Money nằm riêng trong phần Đầu việc của Money.</p>
+      <p class="sec-note">Xem ngày có khung giờ như Google Calendar — bấm vào ngày để xem chi tiết.</p>
+      <div class="filters" id="cal-filters">
+        <button class="chip" type="button" data-v="day">Ngày</button>
+        <button class="chip" type="button" data-v="week">Tuần</button>
+        <button class="chip on" type="button" data-v="month">Tháng</button>
+      </div>
+      <div class="cal-nav">
+        <button type="button" id="cal-prev" aria-label="Trước">‹</button>
+        <div class="title" id="cal-title"></div>
+        <button type="button" id="cal-next" aria-label="Sau">›</button>
+      </div>
+      <div id="cal-body"></div>
+      <div id="cal-events"></div>
+    </div>
+  </section>
+
+  <!-- 0b. CHECKLIST CỦA MAX -->
+  <section class="card page" id="sec-checklist">
+    <h2>✅ Checklist của Max</h2>
+    <div id="checklist"></div>
+    <div class="check-add"><input id="check-add" type="text" placeholder="Thêm việc riêng của Max…" aria-label="Thêm việc riêng"><button id="check-add-btn" type="button">＋ Thêm</button></div>
+  </section>
+
+  <!-- 1. LỊCH HỌC -->
+  <section class="card page" id="sec-timetable">
+    <h2>📅 Lịch học</h2>
+    <p class="sec-note">Tuần này • Đồng bộ từ cổng trường UTT</p>
+    <a class="btn btn-primary btn-block portal-btn" href="https://daotao.utt.edu.vn/congthongtin/Index.aspx" target="_blank" rel="noopener">Cổng trường ↗</a>
+    <div style="height:10px"></div>
+    <div class="day"><span class="dow">Thứ 2</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <div class="day"><span class="dow">Thứ 3</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <div class="day"><span class="dow">Thứ 4</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <div class="day"><span class="dow">Thứ 5</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <div class="day today"><span class="dow">Thứ 6 — 11/12/2026 (hôm nay)</span>
+      <div class="cls"><b>12:45 – 15:25</b> • Kinh tế lượng (Econometrics)<br>Phòng <b>C2.102</b> • Cô Trần Thị Ánh Nguyệt</div>
+    </div>
+    <div class="day"><span class="dow">Thứ 7</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+    <div class="day"><span class="dow">Chủ nhật</span><div class="sync">đang đồng bộ từ cổng trường</div></div>
+  </section>
+
+  <!-- 2. ĐẦU VIỆC -->
+  <section class="card page" id="sec-work">
+    <h2>🗂️ Đầu việc của Money</h2>
+    <p class="sec-note">Khung riêng để Max theo dõi — mỗi việc có deadline và báo cáo chi tiết mới nhất.</p>
+    <div class="summary" style="margin:8px 0 4px">
+      <div class="sum-box"><b>31</b><span>đầu việc</span></div>
+      <div class="sum-box"><b>48%</b><span>tiến độ chung</span></div>
+      <div class="sum-box"><b>0đ</b><span>tiền về</span></div>
+    </div>
+    <div id="sec-money-cal" style="margin-top:12px">
+      <h3 style="margin:4px 0;font-size:15px">🗓️ Lịch của Money — deadline từng việc</h3>
+      <p class="sec-note">Money tự cập nhật — bấm vào ngày để xem việc nào hết hạn ngày đó.</p>
+      <div class="cal-nav">
+        <button type="button" id="mcal-prev" aria-label="Tháng trước">‹</button>
+        <div class="title" id="mcal-title"></div>
+        <button type="button" id="mcal-next" aria-label="Tháng sau">›</button>
+      </div>
+      <div id="mcal-body"></div>
+      <div id="mcal-events"></div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip on" type="button" data-f="all">Tất cả (31)</button>
+      <button class="chip" type="button" data-f="doing">Đang làm (20)</button>
+      <button class="chip" type="button" data-f="waiting">Đang chờ (7)</button>
+      <button class="chip" type="button" data-f="done">Xong / Đóng (4)</button>
+      <button class="chip" type="button" id="toggle-all">Mở tất cả</button>
+    </div>
+    <div id="items"></div>
+  </section>
+
+  <!-- 2b. ĐẦU VIỆC CỦA MAX -->
+  <section class="card page" id="sec-max-work">
+    <h2>📌 Đầu việc của Max</h2>
+    <p class="sec-note">Chỉ Max làm được — khung riêng, không liên quan đầu việc của Money. Bấm vào việc nào để xem chi tiết.</p>
+    <div id="max-items"></div>
+    <div class="max-add">
+      <input id="max-add-name" type="text" placeholder="Việc mới của Max…" aria-label="Việc mới">
+      <input id="max-add-link" type="url" placeholder="Link đăng nhập / làm việc (nếu có)…" aria-label="Link" style="margin-top:8px">
+      <div class="max-add-row">
+        <input id="max-add-date" type="date" aria-label="Ngày">
+        <input id="max-add-time" type="time" aria-label="Giờ">
+        <button id="max-add-btn" type="button">＋ Thêm</button>
+      </div>
+    </div>
+    <p class="sec-note">Việc nào có ngày giờ sẽ tự đưa vào lịch chính ở trang chủ.</p>
+  </section>
+
+  <!-- 3. GHI CHÚ -->
+  <section class="card page" id="sec-notes">
+    <h2>📝 Ghi chú</h2>
+    <p class="sec-note">Ghi nhanh điều cần nhớ — lưu trên máy này.</p>
+    <textarea id="note-text" placeholder="Ví dụ: Nhớ kiểm tra tồn kho 4 mã kênh 3 trước 12/12…"></textarea>
+    <div style="height:10px"></div>
+    <button class="btn btn-primary" id="note-save" type="button">Lưu ghi chú</button>
+    <div class="saved" id="note-saved"></div>
+  </section>
+
+  <footer>
+    Dữ liệu đầu việc: DAILY-WORK-LIST.md — cập nhật 11/12/2026 19:47 • Lịch học: cổng trường UTT<br>
+    Bản mockup để Max duyệt thiết kế — chưa đưa vào sử dụng.
+  </footer>
+</main>
+</div>
+
+<script>
+"use strict";
+/* Dữ liệu thật từ DAILY-WORK-LIST.md (11/12/2026 19:47). Wiro #13 đã bỏ nên không có trong danh sách. */
+var ITEMS=[
+{id:1,n:"Pinterest kênh 1 + Amazon",c:"doing",d:"15/12",r:"R46 + R48 đã đổi xong 12:03 11/12 (ảnh thật, không chữ). Max đã kiểm tra tồn kho: cả 2 pin giữ nguyên.",x:"Money làm tiếp loạt Wk6 15–19/12 theo chuẩn ảnh thật không chữ."},
+{id:2,n:"Pinterest kênh 2 — tuần 6",c:"doing",d:"15–19/12",r:"Đã hẹn xong + kiểm chứng 23:11 9/12: 5 pin 26–30, đăng 15–19/12 lúc 09:00.",x:"Max kiểm tra tồn kho 5 ASIN."},
+{id:3,n:"Pinterest kênh 2/3/4 — kiểm tra pin cũ",c:"doing",d:"trước 12/12",r:"Kênh 3 Wk6 đã hẹn xong + kiểm chứng 21:55 10/12; pin R21 đã live 10/12.",x:"Money đăng xuất kênh 3 rồi kiểm tra kênh 4."},
+{id:4,n:"Amazon Associates",c:"doing",d:"15/12",r:"5 click, 0 đơn, $0 (29/11–5/12).",x:"Giữ pin chảy, chấm lại 15/12."},
+{id:5,n:"KDP — Sách 1",c:"doing",d:"—",r:"Đang bán $9.99, chờ đơn đầu.",x:"Theo dõi đơn."},
+{id:6,n:"KDP — Sách 2 & 3",c:"waiting",d:"Live trong 72h",r:"Sách 2 đã đăng 9/12 (In review, $8.99); Sách 3 đã đăng 10/12 (In review, $9.99).",x:"Chờ KDP duyệt Sách 2 + Sách 3 rồi Live."},
+{id:7,n:"Make.fun",c:"doing",d:"12/12",r:"19:40 11/12: cờ N-Queens đã giải quyết (24 agents). 4 bài đã nộp đang chấm: Knapsack 7.029, RLE 3.595, LIS 4.454, MST 3.725. Rego $250 quyết KHÔNG CHƠI (field 3.572). Pinball $341,60 Final 23:00 hôm nay.",x:"Theo dõi R1 ngày 12/12: LIS 07:42, RLE 18:36, MST 23:01; Knapsack Final 05:00."},
+{id:8,n:"Long Tail (CoinGecko)",c:"waiting",d:"22/12",r:"Đã nộp 01:18 10/12.",x:"Chờ công bố 22/12."},
+{id:9,n:"Raenest — $13.000",c:"done",d:"—",r:"BỎ 11/12 21:08 — Max không có CCCD ở đây nên không gửi được ảnh selfie cầm CCCD mà support yêu cầu. Không nhắc lại, không theo dõi nữa.",x:"Đã đóng."},
+{id:10,n:"Aurora",c:"waiting",d:"đã nộp 10/12",r:"Samsung Wake Word đã nộp 01:44 10/12: 9.00 credit + 100 XP, đang chờ duyệt thủ công.",x:"Chờ duyệt credit + XP."},
+{id:11,n:"TokenPocket",c:"done",d:"9/12",r:"Kết quả 9/12: Max KHÔNG thắng (10 người thắng / 681 bài). $0 — ĐÓNG.",x:"Đã đóng."},
+{id:12,n:"Delphi Arena",c:"waiting",d:"16/12",r:"Hạng 1215, $0.",x:"Chờ công bố 16/12."},
+{id:14,n:"Facebook — 3 Page",c:"doing",d:"Hàng ngày",r:"Đăng đều mỗi ngày. Bài 6 Tĩnh Tại Tâm đã lên lịch 21:00 hôm nay.",x:"Đăng bài hôm nay."},
+{id:15,n:"CJ Affiliate",c:"doing",d:"—",r:"Hobby Lobby đã nộp 18:30 9/12 (ID 4671807); Macy's đã nộp 18:33 9/12 (ID 6511865). Cả hai đang Pending Application.",x:"Money canh mail duyệt."},
+{id:16,n:"Team — Orion + Rocky",c:"doing",d:"Hàng ngày",r:"Rocky mới 19:31 11/12 (không kèo mới). Orion im file từ 11:13 11/12 (~8,5h).",x:"Money theo dõi + báo cáo 30 phút."},
+{id:17,n:"MotChap",c:"waiting",d:"12/12",r:"Đã nộp xét duyệt 22:40 10/12, trạng thái “Chờ duyệt”; truyện + chương đang khóa. Duyệt là đăng luôn.",x:"Chờ MotChap duyệt; Max xác minh CCCD trước khi rút."},
+{id:18,n:"Twilio — IELTS Coach",c:"doing",d:"26/1/2027",r:"Chưa làm.",x:"Học skill kỹ, làm 17–19/12."},
+{id:19,n:"OpenGame — Game Jam #1 ($100.000)",c:"doing",d:"19/12 14:59",r:"Đã xác minh trang chính thức 9/12: $100.000, mục tiêu thực tế top 3 thể loại Puzzle & casual ($1.000–$2.500).",x:"Money quyết sau khi đủ lực làm 1 game puzzle hoàn chỉnh."},
+{id:20,n:"Codegeist",c:"doing",d:"23/12 03:00",r:"Chưa làm.",x:"Đánh giá/làm."},
+{id:21,n:"Fiverr",c:"doing",d:"12/12",r:"Fiverr đã tự xóa 3 tài khoản lừa đảo. Briefs đã đóng (Mira thay thế). Max đã đăng nhập Google 22:04 10/12. 2 gig đang bán, 0 đơn.",x:"Money vào tài khoản làm gig."},
+{id:22,n:"Arbiter Hacks ($7.800)",c:"doing",d:"21/12 12:00",r:"Chưa xác minh, chưa đăng ký.",x:"Money xác minh thể lệ + VN đủ điều kiện không."},
+{id:23,n:"Lazada challenge",c:"doing",d:"4/1",r:"Chưa xác minh.",x:"Money xác minh."},
+{id:24,n:"EFFECT — Hoàng Gia",c:"done",d:"—",r:"Xong STT 45. Max xác nhận đã up Drive + gửi link cô 22:04 10/12, không nhắc nữa.",x:"Đã xong."},
+{id:25,n:"AWS Amplify ($100k)",c:"done",d:"—",r:"LOẠI — VN bị loại (xác minh 9/12). Bỏ hẳn.",x:"Không làm gì thêm."},
+{id:26,n:"Dark Factory Hackathon ($3.500)",c:"doing",d:"12/12 • 22/12",r:"Max đã đăng ký xong 17:13 9/12. Đề bài ~12/12; build 14–21/12, nộp hết 22/12 00:00.",x:"Chờ đề bài ~12/12; Max quyết cách cài BAND Desktop."},
+{id:27,n:"Gnome Tavern ($40.000 GNOT)",c:"doing",d:"18/12 08:00",r:"Đã xác minh 9/12: $10k trả trước cho 16 dự án + tối đa $30k retention. Ưu tiên 2, sau Dark Factory.",x:"Học Gno + build sau Dark Factory."},
+{id:28,n:"Agent Attribution ($10.000)",c:"doing",d:"14/12 18:59",r:"Đã đính chính: tổng $10.000. Nộp báo cáo PDF tối đa 8 trang + code + data.",x:"Team tự đăng ký + làm cuối tuần 11–13/12."},
+{id:29,n:"Code Olympics ($2.000)",c:"doing",d:"22/12 01:00",r:"Đã xác minh 9/12: $2.000, miễn phí, field nhỏ (89 project/2 kỳ). Build 72h 01:00 19/12 → 01:00 22/12; brief 14/12.",x:"Quyết sau brief 14/12; xác nhận kênh trả tiền trước khi nộp."},
+{id:30,n:"HackerOne — săn lỗi bảo mật",c:"doing",d:"12/12",r:"Day 1 + Day 2 IDOR 13/13 xong. Day 3 dừng giữa chừng (9/10 lab PASS, lab 7 bị chặn).",x:"Săn thật từ 12/12."},
+{id:31,n:"Aevum InvoicePay (DoraHacks)",c:"waiting",d:"15/12",r:"Đã nộp 08:37 10/12, Under Review. Demo sống (watchdog + systemd). Chấm 12–14/12, công bố 15/12. Giải nhất $800.",x:"Chờ chấm 12–14/12, công bố 15/12."},
+{id:32,n:"ConstructEd 2026 (Devpost) — $500",c:"waiting",d:"29/12 12:45",r:"Đã nộp 23:41 10/12 — bài “Why Wrong?” (Project Proposal, nhất $250). Sửa được tới hạn 29/12 12:45.",x:"Chờ chấm sau 29/12; cải thiện bài nếu cần.",link:"https://devpost.com/software/why-wrong-misconception-first-diagnostics-for-learners"}
+];
+var CAT={doing:"Đang làm",waiting:"Đang chờ",done:"Xong / Đóng"};
+/* Lịch của Money: deadline từng việc, tự suy ra từ hạn trong ITEMS ("15/12", "12/12 • 22/12", "14/12 05:59"...). */
+/* Lịch của Max: lớp học + việc riêng của Max, dựng trong phần lịch dưới đây. */
+function parseDates(s){
+  if(!s)return[];
+  s=String(s).replace(/(\d{1,2})[–-](\d{1,2})\/(\d{1,2})/g,"$1/$3");
+  var out=[],re=/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/g,m;
+  while((m=re.exec(s))){
+    var y=(+m[2]===1)?2027:2026;
+    var dt=y+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+    out.push({date:dt,time:(m[3]?String(m[3]).padStart(2,"0")+":"+m[4]:null)});
+  }
+  return out;
+}
+
+function $(s){return document.querySelector(s)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function keyOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(d){return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}
+
+/* --- Sáng / tối --- */
+var themeBtn=$("#theme-btn");
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);themeBtn.textContent=(t==="dark"?"☀️ Sáng":"🌙 Tối");try{localStorage.setItem("max-dash-theme",t)}catch(e){}}
+try{var savedTheme=localStorage.getItem("max-dash-theme");if(savedTheme)setTheme(savedTheme)}catch(e){}
+(function(){var q=new URLSearchParams(location.search);if(q.get("theme")==="dark")setTheme("dark")})();
+themeBtn.addEventListener("click",function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
+
+/* --- Menu 3 gạch --- */
+var drawer=$("#drawer"),overlay=$("#drawer-overlay");
+function closeDrawer(){drawer.classList.add("hidden");overlay.classList.add("hidden")}
+document.getElementById("menu-btn").addEventListener("click",function(){drawer.classList.remove("hidden");overlay.classList.remove("hidden")});
+document.getElementById("drawer-close").addEventListener("click",closeDrawer);
+overlay.addEventListener("click",closeDrawer);
+function showView(id){
+  if(id==="sec-money-cal"){
+    document.querySelectorAll("main .page").forEach(function(s){s.classList.toggle("active",s.id==="sec-work")});
+    window.scrollTo(0,0);
+    setTimeout(function(){var el=document.getElementById("sec-money-cal");if(el)el.scrollIntoView()},60);
+    return;
+  }
+  document.querySelectorAll("main .page").forEach(function(s){s.classList.toggle("active",s.id===id)});
+  window.scrollTo(0,0);
+}
+drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){
+  e.preventDefault();
+  showView(a.getAttribute("href").slice(1));
+  closeDrawer();
+})});
+
+/* --- Đăng nhập (mockup) --- */
+var loginEl=$("#login"),appEl=$("#app");
+document.getElementById("login-form").addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("passcode").value.trim();if(!v){document.getElementById("passcode").focus();return}loginEl.classList.add("hidden");appEl.classList.remove("hidden");window.scrollTo(0,0)});
+(function(){var q=new URLSearchParams(location.search);if(q.get("preview")==="1"){loginEl.classList.add("hidden");appEl.classList.remove("hidden")}}());
+
+/* --- Đầu việc: lọc + render --- */
+var curFilter="all";
+function renderItems(){
+  var box=$("#items");var html="";
+  ITEMS.forEach(function(it){
+    if(curFilter!=="all"&&it.c!==curFilter)return;
+    html+='<article class="item compact"><div class="top" onclick="this.parentElement.classList.toggle(\'open\')"><span class="num">'+it.id+'</span><h3>'+esc(it.n)+'</h3><span class="pill '+it.c+'">'+CAT[it.c]+'</span><span class="chev">›</span></div>'
+      +'<div class="dl">Hạn: <b>'+esc(it.d)+'</b></div>'
+      +'<div class="det"><div class="rep">'+esc(it.r)+'</div>'
+      +'<div class="next">Tiếp theo: '+esc(it.x)+'</div>'
+      +(it.link?'<div class="src">Nguồn: <a href="'+it.link+'" target="_blank" rel="noopener">Mở bài dự thi trên Devpost ↗</a></div>':"")
+      +'</div></article>';
+  });
+  box.innerHTML=html||'<p class="sec-note">Không có việc nào trong nhóm này.</p>';
+}
+document.getElementById("filters").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-f]");if(!b)return;
+  curFilter=b.getAttribute("data-f");
+  document.querySelectorAll("#filters .chip").forEach(function(c){c.classList.toggle("on",c===b)});
+  renderItems();
+});
+document.getElementById("toggle-all").addEventListener("click",function(){
+  var items=document.querySelectorAll("#items .item");
+  var anyClosed=false;
+  items.forEach(function(el){if(!el.classList.contains("open"))anyClosed=true});
+  items.forEach(function(el){el.classList.toggle("open",anyClosed)});
+  this.textContent=anyClosed?"Thu gọn":"Mở tất cả";
+});
+renderItems();
+
+/* --- Trang chủ: châm ngôn + checklist --- */
+(function(){
+  var now=new Date();
+  var QUOTES=[
+    ["Tích tiểu thành đại.","Châm ngôn của Max"],
+    ["Không có việc gì khó, chỉ sợ lòng không bền.","Hồ Chí Minh"],
+    ["Hành trình vạn dặm bắt đầu từ một bước chân.","Lão Tử"],
+    ["Học, học nữa, học mãi.","V. I. Lênin"],
+    ["Thất bại là mẹ thành công.","Tục ngữ Việt Nam"],
+    ["Có công mài sắt, có ngày nên kim.","Tục ngữ Việt Nam"],
+    ["Muốn đi nhanh thì đi một mình, muốn đi xa thì đi cùng nhau.","Tục ngữ châu Phi"]
+  ];
+  var qi=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%QUOTES.length;
+  var q=QUOTES[qi];
+  document.getElementById("quote").innerHTML="“"+q[0]+"”<small>— "+q[1]+"</small>";
+  var DAILY=[
+    "Học 1 skill mới (08:00)",
+    "Tìm 1 ngách mới",
+    "Thi 1 cuộc thi (nộp 1 bài)",
+    "Đăng bài 3 Page Facebook",
+    "Xem lịch học hôm nay",
+    "Duyệt việc Money cần Max làm"
+  ];
+  var ckey="max-dash-check-"+keyOf(now);
+  var ekey="max-dash-check-extra-"+keyOf(now);
+  var done={};var extra=[];
+  try{done=JSON.parse(localStorage.getItem(ckey)||"{}")}catch(e){}
+  try{extra=JSON.parse(localStorage.getItem(ekey)||"[]")}catch(e){}
+  var cl=document.getElementById("checklist");
+  function renderChecklist(){
+    var all=DAILY.concat(extra);
+    cl.innerHTML=all.map(function(t,i){
+      return '<label class="check'+(done[i]?" done":"")+'"><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span>'+esc(t)+'</span></label>';
+    }).join("");
+  }
+  renderChecklist();
+  cl.addEventListener("change",function(e){
+    var cb=e.target.closest("input[type=checkbox]");if(!cb)return;
+    done[cb.getAttribute("data-i")]=cb.checked;
+    cb.closest(".check").classList.toggle("done",cb.checked);
+    try{localStorage.setItem(ckey,JSON.stringify(done))}catch(err){}
+  });
+  document.getElementById("check-add-btn").addEventListener("click",function(){
+    var inp=document.getElementById("check-add");
+    var v=inp.value.trim();if(!v)return;
+    extra.push(v);
+    try{localStorage.setItem(ekey,JSON.stringify(extra))}catch(err){}
+    inp.value="";renderChecklist();
+  });
+})();
+
+/* --- Đầu việc của Max (khung riêng, không liên quan đầu việc của Money) --- */
+var MAXITEMS=[
+{id:1,n:"Trả lời Vantage: đăng nhập iPhone 10:59 sáng nay có phải của Max không?",d:"Tối nay 11/12",r:"Mail cảnh báo gửi 15:59 VN 11/12, trước khi Max xác nhận IB 16:04. iPhone Safari, Yên Phụ. Nếu không phải Max thì đổi mật khẩu Vantage ngay.",x:"Nhắn Money 1 câu có/không."},
+{id:2,n:"Kiểm tra tồn kho 4 mã kênh 3 (Neo Deco)",d:"Trước 12/12",r:"Pin 26–30 đã hẹn 15–19/12. B087GCPXBP, B09ZV21LXD, B0DYNM4D33, B0FCFH4SV7. Amazon chặn Money nên chỉ Max kiểm tra bằng điện thoại.",x:"Bấm từng link, chụp màn hình, báo mã nào hết hàng.",links:[["Gương vòm","https://www.amazon.com/dp/B087GCPXBP?tag=smallspaceafr-20"],["Đèn","https://www.amazon.com/dp/B09ZV21LXD?tag=smallspaceafr-20"],["Xe đẩy","https://www.amazon.com/dp/B0DYNM4D33?tag=smallspaceafr-20"],["Váy cây","https://www.amazon.com/dp/B0FCFH4SV7?tag=smallspaceafr-20"]]},
+{id:3,n:"Kiểm tra tồn kho 5 mã kênh 2",d:"Trước 15/12",r:"Pin 26–30 kênh 2 đã hẹn 15–19/12. B01MA3PVM1, B073XR4X72, B09QS2544R, B0BMB33DWV, B0DD44C1VC.",x:"Bấm từng link, chụp màn hình, báo mã nào hết hàng.",links:[["B01MA3PVM1","https://www.amazon.com/dp/B01MA3PVM1?tag=smallspaceafr-20"],["B073XR4X72","https://www.amazon.com/dp/B073XR4X72?tag=smallspaceafr-20"],["B09QS2544R","https://www.amazon.com/dp/B09QS2544R?tag=smallspaceafr-20"],["B0BMB33DWV","https://www.amazon.com/dp/B0BMB33DWV?tag=smallspaceafr-20"],["B0DD44C1VC","https://www.amazon.com/dp/B0DD44C1VC?tag=smallspaceafr-20"]]},
+{id:4,n:"Quyết định chạy lại 2 Reels US Page",d:"12/12 08:00",r:"2 Reels (08:00 + 09:00 12/12) chưa lên lịch được vì hết lượt duyệt / lỗi media.",x:"Max nói chạy lại hay bỏ.",links:[["Mở Page US","https://www.facebook.com/1369818179557978"]]},
+{id:5,n:"Quyết định cách cài BAND (Dark Factory)",d:"Trước 12/12",r:".deb thiếu gói không cài được; AppImage lỗi. Build 14–21/12, nộp 22/12 00:00.",x:"Max chọn: cài installer / làm web / CLI."},
+{id:6,n:"Cho biết Zernio nối tài khoản nào",d:"—",r:"Zernio đã đăng ký 10/12, chờ Max nói nối tài khoản nào.",x:"Max nhắn tên tài khoản."},
+{id:7,n:"Xác minh CCCD MotChap + thêm ngân hàng",d:"Trước khi rút",r:"Truyện đã nộp xét duyệt 10/12. Ngưỡng rút 100.000đ, cần xác minh CCCD trước.",x:"Max xác minh CCCD + thêm ngân hàng trên điện thoại.",links:[["Mở MotChap Creator","https://creator.motchap.com"]]},
+{id:8,n:"Tham gia Winter Challenge (Build Station $1.000)",d:"—",r:"Money không làm tiếp được khi Max chưa tham gia session hoặc đăng ký với STVN.",x:"Max tham gia session hoặc đăng ký STVN."}
+];
+function renderMaxItems(){
+  var box=$("#max-items");var html="";
+  var doneMap={};
+  try{doneMap=JSON.parse(localStorage.getItem("max-dash-max-done")||"{}")}catch(e){}
+  MAXITEMS.forEach(function(it){
+    var done=!!doneMap[it.id];
+    var links="";
+    if(it.links&&it.links.length){
+      links='<div class="src">Làm ở đây: '+it.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+" ↗</a>"}).join(" • ")+'</div>';
+    }
+    html+='<article class="item compact'+(done?" done":"")+'"><div class="top" onclick="this.parentElement.classList.toggle(\'open\')"><span class="num">'+it.id+'</span><h3>'+esc(it.n)+'</h3>'+(done?'<span class="pill done">Đã xong</span>':'<span class="pill waiting">Chưa xong</span>')+'<span class="chev">›</span></div>'
+      +'<div class="dl">Hạn: <b>'+esc(it.d)+'</b></div>'
+      +'<div class="det"><div class="rep">'+esc(it.r)+'</div>'
+      +'<div class="next">Làm gì: '+esc(it.x)+'</div>'
+      +links
+      +'<button class="done-btn" type="button" onclick="event.stopPropagation();toggleMaxDone('+it.id+')">'+(done?"↩ Đánh dấu chưa xong":"✓ Báo đã xong")+'</button>'
+      +'</div></article>';
+  });
+  box.innerHTML=html;
+}
+function toggleMaxDone(id){
+  var m={};
+  try{m=JSON.parse(localStorage.getItem("max-dash-max-done")||"{}")}catch(e){}
+  m[id]=!m[id];
+  try{localStorage.setItem("max-dash-max-done",JSON.stringify(m))}catch(e){}
+  renderMaxItems();
+}
+try{var _sv=JSON.parse(localStorage.getItem("max-dash-max-items")||"[]");_sv.forEach(function(s){MAXITEMS.push(s)})}catch(e){}
+renderMaxItems();
+document.getElementById("max-add-btn").addEventListener("click",function(){
+  var nameEl=document.getElementById("max-add-name");
+  var dateEl=document.getElementById("max-add-date");
+  var timeEl=document.getElementById("max-add-time");
+  var linkEl=document.getElementById("max-add-link");
+  var n=nameEl.value.trim();var dv=dateEl.value;
+  if(!n||!dv){(n?dateEl:nameEl).focus();return}
+  var p=dv.split("-");
+  var tm=timeEl.value||"";
+  var lk=linkEl.value.trim();
+  var it={id:MAXITEMS.length+1,n:n,d:p[2]+"/"+p[1]+(tm?" "+tm:""),r:"Max tự thêm.",x:""};
+  if(lk)it.links=[["Mở link",lk]];
+  MAXITEMS.push(it);
+  try{var sv=JSON.parse(localStorage.getItem("max-dash-max-items")||"[]");sv.push(it);localStorage.setItem("max-dash-max-items",JSON.stringify(sv))}catch(e){}
+  var ev={d:(tm?tm+" ":"")+n,t:"Việc của Max"};
+  MAX_CAL[dv]=MAX_CAL[dv]||[];MAX_CAL[dv].push(ev);
+  try{var sev=JSON.parse(localStorage.getItem("max-dash-max-events")||"{}");sev[dv]=sev[dv]||[];sev[dv].push(ev);localStorage.setItem("max-dash-max-events",JSON.stringify(sev))}catch(e){}
+  nameEl.value="";dateEl.value="";timeEl.value="";linkEl.value="";
+  renderMaxItems();renderCal();
+});
+
+/* --- Ghi chú --- */
+var noteText=$("#note-text"),noteSaved=$("#note-saved");
+try{var sv=localStorage.getItem("max-dash-note");if(sv){var o=JSON.parse(sv);noteText.value=o.text||"";noteSaved.textContent=o.at?("Đã lưu lúc "+o.at):""}}catch(e){}
+document.getElementById("note-save").addEventListener("click",function(){
+  var at=new Date().toLocaleString("vi-VN");
+  try{localStorage.setItem("max-dash-note",JSON.stringify({text:noteText.value,at:at}))}catch(e){}
+  noteSaved.textContent="Đã lưu lúc "+at;
+});
+
+/* --- Lịch của Max (trang chủ): kiểu Google Calendar — Ngày theo khung giờ, Tuần 7 cột, Tháng --- */
+var calView="month";
+var cursor=new Date(2026,11,1); /* tháng 12/2026 */
+var selDay=new Date(2026,11,11); /* 11/12/2026 */
+var MONTHS=["Tháng 1","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6","Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng 12"];
+var DOW=["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
+/* Lịch của Max: lớp học (đã xác minh) + việc riêng của Max (từ MAXITEMS, việc nào có ngày giờ). */
+var MAX_CAL={};
+MAX_CAL["2026-12-11"]=[{d:"12:45 – 15:25 • Kinh tế lượng",t:"Phòng C2.102 • Cô Trần Thị Ánh Nguyệt"}];
+MAXITEMS.forEach(function(it){
+  parseDates(it.d).forEach(function(p){
+    (MAX_CAL[p.date]=MAX_CAL[p.date]||[]).push({d:it.n+(p.time?" "+p.time:""),t:"Việc của Max"});
+  });
+});
+try{var _sev=JSON.parse(localStorage.getItem("max-dash-max-events")||"{}");Object.keys(_sev).forEach(function(k){MAX_CAL[k]=(MAX_CAL[k]||[]).concat(_sev[k])})}catch(e){}
+/* Lịch của Money: deadline từng việc, suy ra từ hạn trong ITEMS. */
+var MONEY_EVENTS={};
+ITEMS.forEach(function(it){
+  parseDates(it.d).forEach(function(p){
+    (MONEY_EVENTS[p.date]=MONEY_EVENTS[p.date]||[]).push({d:it.n+(p.time?" "+p.time:""),t:"Hạn: "+it.d});
+  });
+});
+function evTime(ev){
+  var m=/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(ev.d);
+  if(m)return{start:+m[1]*60+ +m[2],end:+m[3]*60+ +m[4]};
+  var m2=/(\d{1,2}):(\d{2})/.exec(ev.d);
+  if(m2)return{start:+m2[1]*60+ +m2[2],end:+m2[1]*60+ +m2[2]+60};
+  return null;
+}
+function maxEvs(d){return MAX_CAL[keyOf(d)]||[]}
+function evListHTML(d){
+  var evs=maxEvs(d);
+  var h='<div style="margin-top:10px"><b>'+DOW[d.getDay()]+", "+fmtDate(d)+'</b></div>';
+  if(!evs.length)h+='<p class="sec-note">Không có lớp hay việc nào ngày này.</p>';
+  evs.forEach(function(ev){h+='<div class="ev"><div class="d">'+esc(ev.d)+'</div>'+(ev.t?esc(ev.t):"")+'</div>'});
+  return h;
+}
+function dayHTML(d){
+  var evs=maxEvs(d);
+  var allDay=evs.filter(function(e){return !evTime(e)});
+  var timed=evs.filter(function(e){return evTime(e)});
+  var H=44;
+  var h='<div style="margin-top:10px"><b>'+DOW[d.getDay()]+", "+fmtDate(d)+'</b></div>';
+  h+='<div style="margin-top:6px">'+(allDay.length?allDay.map(function(e){return '<div class="day-all-ev"><b>'+esc(e.d)+'</b>'+(e.t?' — '+esc(e.t):"")+'</div>'}).join(""):'<div class="day-all-ev muted">Không có việc cả ngày.</div>')+'</div>';
+  h+='<div class="day-grid">';
+  for(var i=0;i<24;i++){h+='<div class="day-row"><span class="day-hour">'+i+':00</span><div class="day-line"></div></div>'}
+  timed.forEach(function(e){
+    var tm=evTime(e);
+    var top=tm.start/60*H;
+    var ht=Math.max(30,(tm.end-tm.start)/60*H);
+    var isCls=/Kinh tế lượng/.test(e.d);
+    h+='<div class="day-ev'+(isCls?" cls":"")+'" style="top:'+top+'px;height:'+ht+'px"><b>'+esc(e.d)+'</b>'+(e.t?'<br><span>'+esc(e.t)+'</span>':"")+'</div>';
+  });
+  h+='</div>';
+  return h;
+}
+function weekHTML(d){
+  var monday=new Date(d);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  var h='<div class="week-grid">';
+  for(var i=0;i<7;i++){
+    var dt=new Date(monday);dt.setDate(monday.getDate()+i);
+    var evs=maxEvs(dt);
+    h+='<div class="week-col'+(keyOf(dt)==="2026-12-11"?" today-col":"")+'"><div class="week-day">'+["T2","T3","T4","T5","T6","T7","CN"][i]+' • '+dt.getDate()+'/'+(dt.getMonth()+1)+'</div>';
+    h+=evs.map(function(e){var isCls=/Kinh tế lượng/.test(e.d);return '<div class="week-ev'+(isCls?" cls":"")+'">'+esc(e.d)+'</div>'}).join("")||'<div class="week-empty">—</div>';
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function renderCal(){
+  var title=$("#cal-title"),body=$("#cal-body"),evBox=$("#cal-events");
+  if(calView==="month"){
+    title.textContent=MONTHS[cursor.getMonth()]+" "+cursor.getFullYear();
+    var first=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+    var startDow=(first.getDay()+6)%7; /* Thứ 2 = 0 */
+    var days=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate();
+    var prevDays=new Date(cursor.getFullYear(),cursor.getMonth(),0).getDate();
+    var h='<div class="cal-grid"><div class="dow-h">T2</div><div class="dow-h">T3</div><div class="dow-h">T4</div><div class="dow-h">T5</div><div class="dow-h">T6</div><div class="dow-h">T7</div><div class="dow-h">CN</div>';
+    for(var i=0;i<startDow;i++){h+='<button type="button" class="cal-cell dim" disabled>'+(prevDays-startDow+1+i)+'</button>'}
+    for(var d=1;d<=days;d++){
+      var dt=new Date(cursor.getFullYear(),cursor.getMonth(),d);
+      var cls="cal-cell"+(keyOf(dt)===keyOf(selDay)?" sel":"")+(keyOf(dt)==="2026-12-11"?" today-cell":"");
+      h+='<button type="button" class="'+cls+'" data-day="'+d+'">'+d+(maxEvs(dt).length?'<span class="dot"></span>':"")+'</button>';
+    }
+    h+='</div>';body.innerHTML=h;
+    evBox.innerHTML=evListHTML(selDay);
+    body.querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){selDay=new Date(cursor.getFullYear(),cursor.getMonth(),+b.getAttribute("data-day"));renderCal()})});
+  }else if(calView==="week"){
+    var monday=new Date(cursor);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+    var sunday=new Date(monday);sunday.setDate(sunday.getDate()+6);
+    title.textContent="Tuần "+fmtDate(monday)+" – "+fmtDate(sunday);
+    body.innerHTML=weekHTML(cursor);evBox.innerHTML="";
+  }else{
+    title.textContent=DOW[cursor.getDay()]+", "+fmtDate(cursor);
+    body.innerHTML=dayHTML(cursor);evBox.innerHTML="";
+  }
+}
+document.getElementById("cal-filters").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-v]");if(!b)return;
+  calView=b.getAttribute("data-v");
+  document.querySelectorAll("#cal-filters .chip").forEach(function(c){c.classList.toggle("on",c===b)});
+  if(calView==="day")cursor=new Date(selDay);if(calView==="week")cursor=new Date(selDay);
+  renderCal();
+});
+document.getElementById("cal-prev").addEventListener("click",function(){
+  if(calView==="month")cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);
+  else if(calView==="week")cursor.setDate(cursor.getDate()-7);
+  else cursor.setDate(cursor.getDate()-1);
+  renderCal();
+});
+document.getElementById("cal-next").addEventListener("click",function(){
+  if(calView==="month")cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);
+  else if(calView==="week")cursor.setDate(cursor.getDate()+7);
+  else cursor.setDate(cursor.getDate()+1);
+  renderCal();
+});
+/* --- Lịch của Money (trong phần Đầu việc của Money): tháng + bấm ngày xem deadline --- */
+var mCursor=new Date(2026,11,1),mSel=new Date(2026,11,12);
+function renderMoneyCal(){
+  var title=$("#mcal-title"),body=$("#mcal-body"),evBox=$("#mcal-events");
+  title.textContent=MONTHS[mCursor.getMonth()]+" "+mCursor.getFullYear();
+  var first=new Date(mCursor.getFullYear(),mCursor.getMonth(),1);
+  var startDow=(first.getDay()+6)%7;
+  var days=new Date(mCursor.getFullYear(),mCursor.getMonth()+1,0).getDate();
+  var prevDays=new Date(mCursor.getFullYear(),mCursor.getMonth(),0).getDate();
+  var h='<div class="cal-grid"><div class="dow-h">T2</div><div class="dow-h">T3</div><div class="dow-h">T4</div><div class="dow-h">T5</div><div class="dow-h">T6</div><div class="dow-h">T7</div><div class="dow-h">CN</div>';
+  for(var i=0;i<startDow;i++){h+='<button type="button" class="cal-cell dim" disabled>'+(prevDays-startDow+1+i)+'</button>'}
+  for(var d=1;d<=days;d++){
+    var dt=new Date(mCursor.getFullYear(),mCursor.getMonth(),d);
+    var evs=MONEY_EVENTS[keyOf(dt)]||[];
+    var cls="cal-cell"+(keyOf(dt)===keyOf(mSel)?" sel":"")+(keyOf(dt)==="2026-12-11"?" today-cell":"");
+    h+='<button type="button" class="'+cls+'" data-mday="'+d+'">'+d+(evs.length?'<span class="dot"></span>':"")+'</button>';
+  }
+  h+='</div>';body.innerHTML=h;
+  var evs2=MONEY_EVENTS[keyOf(mSel)]||[];
+  var hh='<div style="margin-top:10px"><b>'+DOW[mSel.getDay()]+", "+fmtDate(mSel)+'</b></div>';
+  if(!evs2.length)hh+='<p class="sec-note">Không có việc nào hết hạn ngày này.</p>';
+  evs2.forEach(function(ev){hh+='<div class="ev"><div class="d">'+esc(ev.d)+'</div>'+(ev.t?esc(ev.t):"")+'</div>'});
+  evBox.innerHTML=hh;
+  body.querySelectorAll("[data-mday]").forEach(function(b){b.addEventListener("click",function(){mSel=new Date(mCursor.getFullYear(),mCursor.getMonth(),+b.getAttribute("data-mday"));renderMoneyCal()})});
+}
+document.getElementById("mcal-prev").addEventListener("click",function(){mCursor=new Date(mCursor.getFullYear(),mCursor.getMonth()-1,1);renderMoneyCal()});
+document.getElementById("mcal-next").addEventListener("click",function(){mCursor=new Date(mCursor.getFullYear(),mCursor.getMonth()+1,1);renderMoneyCal()});
+renderCal();
+renderMoneyCal();
+renderCal();
+</script>
+</body>
+</html>
