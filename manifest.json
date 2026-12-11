@@ -1,0 +1,12 @@
+{
+  "name": "Lịch học & Đầu việc — Max",
+  "short_name": "Lịch Max",
+  "description": "Lịch học UTT, đầu việc của Max và đầu việc của Money.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#eef4fc",
+  "theme_color": "#7fb3e8",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
